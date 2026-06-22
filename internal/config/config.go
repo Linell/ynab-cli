@@ -57,6 +57,17 @@ func path() (string, error) {
 	return filepath.Join(dir, "config.json"), nil
 }
 
+// CachePath returns the path to the local SQLite cache populated by "ynab sync".
+// It lives alongside the config file so a single directory holds all of the
+// CLI's on-disk state.
+func CachePath() (string, error) {
+	dir, err := Dir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(dir, "cache.db"), nil
+}
+
 // Load reads the config file. A missing file is not an error; it yields a zero
 // Config so first-run usage works without any setup.
 func Load() (*Config, error) {
